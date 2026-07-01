@@ -22,13 +22,19 @@ class Game:
                 count += 1
         return count
 
+    def get_ball(self, guess_number):
+        count = 0
+        for i in range(3):
+            if self._question[i] != guess_number[i]:
+                if self._question.find(guess_number[i]) != -1:
+                    count += 1
+        return count
+
     def guess(self, guess_number) -> GameResult:
         self._assert_illegal_value(guess_number)
         if guess_number == self._question:
             return GameResult(True, 3, 0)
-        if guess_number == "132":
-            return GameResult(False, self.get_strikes(guess_number), 2)
-        return GameResult(False, self.get_strikes(guess_number), 0)
+        return GameResult(False, self.get_strikes(guess_number), self.get_ball(guess_number))
 
     def _assert_illegal_value(self, guess_number):
         if guess_number is None:
