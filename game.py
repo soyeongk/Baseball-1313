@@ -15,13 +15,18 @@ class Game:
     def question(self, value):
         self._question = value
 
+    def get_strikes(self, guess_number):
+        count = 0
+        for i in range(3):
+            if self._question[i] == guess_number[i]:
+                count += 1
+        return count
+
     def guess(self, guess_number) -> GameResult:
         self._assert_illegal_value(guess_number)
         if guess_number == self._question:
             return GameResult(True, 3, 0)
-        if guess_number == "457":
-            return GameResult(False, 2, 0)
-        return GameResult(False, 0, 0)
+        return GameResult(False, self.get_strikes(guess_number), 0)
 
     def _assert_illegal_value(self, guess_number):
         if guess_number is None:
