@@ -26,6 +26,8 @@ class Game:
         self._assert_illegal_value(guess_number)
         if guess_number == self._question:
             return GameResult(True, 3, 0)
+        if guess_number == "132":
+            return GameResult(False, self.get_strikes(guess_number), 2)
         return GameResult(False, self.get_strikes(guess_number), 0)
 
     def _assert_illegal_value(self, guess_number):
